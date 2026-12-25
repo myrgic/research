@@ -11,7 +11,7 @@ open an issue.
 
 | Document | Description | Last verified |
 |----------|-------------|---------------|
-| [papers/second-order-observability/](papers/second-order-observability/) | **Second-Order Observability** -- declared observability is optional while the observer is more reliable than the referent, and mandatory once it is not. Frozen thesis, prior-art verdict, 12 primary-source-verified claims, and a runnable demonstrator. Paper in progress. | 2026-09-12 |
+| `papers/second-order-observability/` (not published yet) | **Second-Order Observability** -- declared observability is optional while the observer is more reliable than the referent, and mandatory once it is not. Frozen thesis, prior-art verdict, 12 primary-source-verified claims, and a runnable demonstrator. Paper in progress. | 2026-09-12 |
 | [src/](src/) | **Self-Referential Closure (SRC)** -- the model equations, the survivors (τ₁ = ln(2), a = 6, θ-invariance), and cross-domain instantiations. Scoped deliberately; see the note in that README about the wider framework. | 2026-05-08 |
 | [eaefm/thesis.md](eaefm/thesis.md) | **EA/EFM Thesis** -- Externalized Attention and Executive Function Modulation. The core argument: the substrate thinks, the model generates, and quality is a function of boundary quality. | 2026-05-08 |
 | [loro/framework.md](loro/framework.md) | **LoRO Framework** -- Low-Rank Observer as a framing connecting PLE (Per-Layer Embeddings), LoRA (Low-Rank Adaptation), and TRM (Tiny Recursive Model). Three mechanisms, one pattern, operating at different time scales. | 2026-05-08 |
