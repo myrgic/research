@@ -31,8 +31,8 @@ progress.
 
 "Checked" is when the claims were last gone over, not when the file last changed.
 
-Parts of a wider framework behind `src/` have been refuted by our own review and aren't
-published here. [Its README](src/README.md) says what is left out and why.
+`src/` is part of a wider framework that isn't published here. Parts of that are
+conjecture, and some have been refuted by our own review. [Its README](src/README.md) says what is left out and why.
 
 ## License
 
