@@ -1,51 +1,39 @@
-# CogOS Research
+# research
 
-**Part of the [CogOS](https://github.com/myrgic) ecosystem -- why it WORKS.**
+**Notes and experiments behind [CogOS](https://github.com/myrgic/cogos): why we think the
+context around a model matters as much as the model.**
 
-Theoretical foundations, architecture research, and proof-of-concept experiments for cognitive operating system design.
+These are working notes from Myrgic Labs. They argue a position, propose designs and show
+early measurements. None of them has been peer reviewed. If you know earlier work we
+should cite, please [open an issue](https://github.com/myrgic/research/issues).
 
-Prior art here is cited where we know it. If you know of work we should be citing,
-open an issue.
+## Where to start
 
-## Contents
+**[The thesis](eaefm/thesis.md)** is the main argument. What a model puts out is limited
+by what it is given, so choosing the right context before the model runs
+("externalized attention"), and setting how it should behave ("executive function
+modulation"), can count for more than a larger model. It is written as a claim that can
+be tested, and the numbers in it are preliminary.
 
-| Document | Description | Last verified |
-|----------|-------------|---------------|
-| `papers/second-order-observability/` (not published yet) | **Second-Order Observability** -- declared observability is optional while the observer is more reliable than the referent, and mandatory once it is not. Frozen thesis, prior-art verdict, 12 primary-source-verified claims, and a runnable demonstrator. Paper in progress. | 2026-09-12 |
-| [src/](src/) | **Self-Referential Closure (SRC)** -- the model equations, the survivors (τ₁ = ln(2), a = 6, θ-invariance), and cross-domain instantiations. Scoped deliberately; see the note in that README about the wider framework. | 2026-05-08 |
-| [eaefm/thesis.md](eaefm/thesis.md) | **EA/EFM Thesis** -- Externalized Attention and Executive Function Modulation. The core argument: the substrate thinks, the model generates, and quality is a function of boundary quality. | 2026-05-08 |
-| [loro/framework.md](loro/framework.md) | **LoRO Framework** -- Low-Rank Observer as a framing connecting PLE (Per-Layer Embeddings), LoRA (Low-Rank Adaptation), and TRM (Tiny Recursive Model). Three mechanisms, one pattern, operating at different time scales. | 2026-05-08 |
-| [poc/](poc/) | Two proof-of-concept design notes: dormant inference cascade, semantic coherence. Designs, not results. | 2026-04-07 |
+**[Second-order observability](https://myrgic.com/research/second-order-observability/)**
+asks what watches the monitoring system. It is a note on our site, with a paper in
+progress.
 
-"Last verified" is when the claims were last checked, not when the file was last edited.
+## What's here
 
-## What this is
+| | What it is | State | Checked |
+|---|---|---|---|
+| [eaefm/thesis.md](eaefm/thesis.md) | The argument above | Position, with preliminary numbers | 2026-05-08 |
+| [loro/framework.md](loro/framework.md) | "Low-rank observer": one way to see three known techniques (LoRA, per-layer embeddings, tiny recursive models) as the same pattern | Proposal | 2026-05-08 |
+| [loro/PIPELINE.md](loro/PIPELINE.md) | How to train a small model on your own Claude Code sessions, so that it ranks which documents matter. The code is beside it. | Working code, research quality | |
+| [src/](src/) | "Self-referential closure": equations for a system that keeps a model of itself, and where the same shape turns up | Proved for the case stated, conjecture beyond it | 2026-05-08 |
+| [poc/](poc/) | Two designs: idle machines doing useful inference, and measuring whether notes agree | Designs, no results | 2026-04-07 |
 
-This repo contains public research from Myrgic Labs. Most of it underpins CogOS -- the
-ideas about *why* externalizing attention and executive function into a substrate
-produces better outcomes than scaling model size alone. The `papers/` lane is broader:
-work intended for outside readers, which may or may not be about CogOS.
+"Checked" is when the claims were last gone over, not when the file last changed.
 
-The key claims:
-
-1. **EA (Externalized Attention):** Deciding what information is relevant *before* the model sees it -- not retrieval, not augmentation, but selective amplification of what matters.
-2. **EFM (Executive Function Modulation):** Deciding how the model should behave *before* it generates -- not prompting, but shaping the computational trajectory through conditioning signals.
-3. **LoRO (Low-Rank Observer):** PLE, LoRA, and TRM as instances of one pattern -- low-rank conditioning of a larger system through a bottleneck, operating at different time scales.
-
-## What this is not
-
-This is public architecture research related to CogOS. It does not contain the full theoretical framework, fundamental physics, or private workspace internals.
-
-## Related projects
-
-- [cogos](https://github.com/myrgic/cogos) -- The kernel — continuous process daemon with foveated context and multi-provider routing
-- [constellation](https://github.com/myrgic/constellation) -- Distributed trust — identity as temporal coherence, O(1) mutual verification
-- [mod3](https://github.com/myrgic/mod3) -- Modality bus — translates between thinking and acting, voice-first
-- [plugins](https://github.com/myrgic/plugins) -- Plugin marketplace — Agent Skills across workflow, research, voice, and dev tools
-- [charts](https://github.com/myrgic/charts) -- Deployment — Helm charts + Docker Compose
-- [desktop](https://github.com/myrgic/desktop) -- [ARCHIVED] Native macOS app -- kernel management, terminal, dashboard
-- [openclaw-plugin](https://github.com/myrgic/openclaw-plugin) -- [ARCHIVED] OpenClaw integration (how it CONNECTS)
+Parts of a wider framework behind `src/` have been refuted by our own review and aren't
+published here. [Its README](src/README.md) says what is left out and why.
 
 ## License
 
-MIT
+[MIT](LICENSE)
